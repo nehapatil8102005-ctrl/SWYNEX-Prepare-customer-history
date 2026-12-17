@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"160 rows, 0 missing, 3 contract columns","rows=160, missing=0, contract columns=['contract_Monthly', 'contract_Quarterly', 'contract_Annual']",PASS,output/clean_table.csv
+T02,Missing or empty input,ValueError: empty input,ValueError: empty input,PASS,console output of prepare.py
+T03,Constraint violation (unknown contract 'Weekly'),ValueError: unknown contract,ValueError: unknown contract: ['Weekly'],PASS,console output of prepare.py
+T04,Leakage check on split,shared customers=0,shared customers between train and test=0,PASS,output/split_plan.csv
